@@ -17,7 +17,7 @@
 
 // If this file is called directly, abort.
 if (!defined('WPINC')) {
-    die();
+	die();
 }
 
 /**
@@ -35,8 +35,8 @@ define('SPARK_GF_FAILED_SUBMISSIONS_TEXTDOMAIN', 'spark-gf-failed-submissions');
  * This action is documented in includes/class-spark-gf-failed-submissions-activator.php
  */
 function activate_spark_gf_failed_submissions() {
-    require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-activator.php');
-    Spark_Gf_Failed_Submissions_Activator::activate();
+	require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-activator.php');
+	Spark_Gf_Failed_Submissions_Activator::activate();
 }
 
 /**
@@ -44,8 +44,8 @@ function activate_spark_gf_failed_submissions() {
  * This action is documented in includes/class-spark-gf-failed-submissions-deactivator.php
  */
 function deactivate_spark_gf_failed_submissions() {
-    require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-deactivator.php');
-    Spark_Gf_Failed_Submissions_Deactivator::deactivate();
+	require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-deactivator.php');
+	Spark_Gf_Failed_Submissions_Deactivator::deactivate();
 }
 
 /**
@@ -53,8 +53,8 @@ function deactivate_spark_gf_failed_submissions() {
  * This action is documented in includes/class-spark-gf-failed-submissions-deactivator.php
  */
 function uninstall_spark_gf_failed_submissions() {
-    require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-deactivator.php');
-    Spark_Gf_Failed_Submissions_Deactivator::uninstall();
+	require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions-deactivator.php');
+	Spark_Gf_Failed_Submissions_Deactivator::uninstall();
 }
 
 register_activation_hook(__FILE__, 'activate_spark_gf_failed_submissions');
@@ -65,7 +65,7 @@ register_uninstall_hook(__FILE__, 'uninstall_spark_gf_failed_submissions');
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */
-require_once(plugin_dir_path(__FILE__) . 'includes/class-spark-gf-failed-submissions.php');
+require_once(plugin_dir_path(__FILE__).'includes/class-spark-gf-failed-submissions.php');
 
 /**
  * Begins execution of the plugin.
@@ -77,6 +77,6 @@ require_once(plugin_dir_path(__FILE__) . 'includes/class-spark-gf-failed-submiss
  * @since 1.0.0
  */
 function run_spark_gf_failed_submissions() {
-    new Spark_Gf_Failed_Submissions();
+	new Spark_Gf_Failed_Submissions();
 }
 run_spark_gf_failed_submissions();
