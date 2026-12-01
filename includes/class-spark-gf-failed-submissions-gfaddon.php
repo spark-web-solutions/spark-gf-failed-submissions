@@ -335,6 +335,15 @@ if (class_exists('GFForms')) {
 				$datetime_gmt = clone $datetime;
 				$datetime_gmt->setTimezone(new DateTimeZone('UTC'));
 
+				// A submission made in code carries no user agent, and the column is NOT NULL, so record the context instead
+				if (isset($_SERVER['HTTP_USER_AGENT'])) {
+					$user_agent = (string)$_SERVER['HTTP_USER_AGENT'];
+				} elseif ('cli' === PHP_SAPI || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
+					$user_agent = 'cli';
+				} else {
+					$user_agent = 'unknown';
+				}
+
 				// Track the error
 				$data = array(
 						'form_id' => $form['id'],
@@ -343,7 +352,7 @@ if (class_exists('GFForms')) {
 						'date_created_gmt' => $datetime_gmt->format('Y-m-d H:i:s'),
 						'source_url' => GFFormsModel::get_current_page_url(),
 						'user_ip' => GFFormsModel::get_ip(),
-						'user_agent' => strlen($_SERVER['HTTP_USER_AGENT']) > 250 ? substr($_SERVER['HTTP_USER_AGENT'], 0, 250) : $_SERVER['HTTP_USER_AGENT'],
+						'user_agent' => substr($user_agent, 0, 250),
 						'submitted_by' => get_current_user_id(),
 						'email' => $email,
 						'validation_message' => strlen($validation_message) > 250 ? substr($validation_message, 0, 250) : $validation_message,
@@ -362,8 +371,8 @@ if (class_exists('GFForms')) {
 						'%s',
 				);
 
-				$wpdb->insert($wpdb->spark_gf_failed_submissions, $data, $format);
-				$submission_id = $wpdb->insert_id;
+				$inserted = $wpdb->insert($wpdb->spark_gf_failed_submissions, $data, $format);
+				$submission_id = $inserted ? $wpdb->insert_id : 0;
 
 				// Track the specific field details
 				$format = array(
@@ -372,6 +381,9 @@ if (class_exists('GFForms')) {
 						'%s',
 						'%s',
 				);
+				if (empty($submission_id)) {
+					$failed_fields = array(); // Without the parent row, field details would be orphaned under submission 0
+				}
 				foreach ($failed_fields as $field) {
 					$field_id = $field->id;
 					$message = (string)$field->validation_message;
