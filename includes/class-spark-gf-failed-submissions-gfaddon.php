@@ -495,7 +495,7 @@ if (class_exists('GFForms')) {
 <div style="margin: 50px 0 0 10px;">
 <?php
 	/* translators: %s: Opening and closing HTML tags to link the text to the "New Form" URL */
-	echo sprintf( esc_html__("You don't have any active forms. Let's go %screate one%s", 'gravityforms'), '<a href="?page=gf_new_form">', '</a>');
+	echo sprintf(esc_html__("You don't have any active forms. Let's go %screate one%s", 'gravityforms'), '<a href="?page=gf_new_form">', '</a>');
 ?>
 </div>
 <?php
@@ -535,9 +535,7 @@ if (class_exists('GFForms')) {
 					GFForms::admin_header();
 				} else { // GF < 2.5
 					echo GFCommon::get_remote_message();
-?>
-<div class="wrap <?php echo GFCommon::get_browser_class(); ?>">
-<?php
+					echo '<div class="wrap '.GFCommon::get_browser_class().'">'."\n";
 					GFCommon::form_page_title($form);
 					GFCommon::display_admin_message();
 					GFCommon::display_dismissible_message();
@@ -561,7 +559,9 @@ if (class_exists('GFForms')) {
 		jQuery(document).ready(function () {
 			if (typeof postboxes != 'undefined') {
 				jQuery('.if-js-closed').removeClass('if-js-closed').addClass('closed');
-				postboxes.add_postbox_toggles( <?php echo json_encode($screen->id); ?>);
+<?php
+echo "\t\t\t\tpostboxes.add_postbox_toggles( ".json_encode($screen->id).");\n";
+?>
 			}
 		});
 	</script>
@@ -571,8 +571,8 @@ if (class_exists('GFForms')) {
 				<table class="widefat fixed entry-detail-view" cellspacing="0">
 					<thead>
 						<tr>
-							<th id="details" colspan="2"><?php echo $form['title']; ?> :
 <?php
+							echo "\t\t\t\t\t\t\t<th id=\"details\" colspan=\"2\">".$form['title']." :\n";
 							/* translators: %d: ID of the current record */
 							echo sprintf(__('Failed Submission # %d', 'spark-gf-failed-submissions'), $id);
 ?>
@@ -612,11 +612,15 @@ if (class_exists('GFForms')) {
 							}
 ?>
 						<tr>
-							<td colspan="2" class="entry-view-field-name"><?php echo $field_label; ?></td>
+<?php
+echo "\t\t\t\t\t\t\t<td colspan=\"2\" class=\"entry-view-field-name\">".$field_label."</td>\n";
+?>
 						</tr>
 						<tr>
-							<td class="entry-view-field-value"><?php echo $field_value; ?></td>
-							<td class="entry-view-field-value"><?php echo $submission_field->validation_message; ?></td>
+<?php
+echo "\t\t\t\t\t\t\t<td class=\"entry-view-field-value\">".$field_value."</td>\n";
+echo "\t\t\t\t\t\t\t<td class=\"entry-view-field-value\">".$submission_field->validation_message."</td>\n";
+?>
 						</tr>
 <?php
 						}
@@ -627,14 +631,16 @@ if (class_exists('GFForms')) {
 			<div id="postbox-container-1" class="postbox-container">
 				<div id="side-sortables">
 					<div id="submitdiv" class="postbox">
-						<h2><span><?php echo __('Failed Submission', 'spark-gf-failed-submissions'); ?></span></h2>
+<?php
+echo "\t\t\t\t\t\t<h2><span>".__('Failed Submission', 'spark-gf-failed-submissions')."</span></h2>\n";
+?>
 						<div class="inside">
 							<div id="submitcomment" class="submitbox">
 								<div id="minor-publishing" style="padding:10px;">
-									<?php echo __('Submission ID', 'spark-gf-failed-submissions'); ?>: <?php echo $id; ?><br><br>
-									<?php echo __('Submitted on', 'gravityforms'); ?>: <?php echo get_date_from_gmt($submission->date_created_gmt, get_option('date_format').' '.get_option('time_format')); ?><br><br>
-									<?php echo __('User IP', 'gravityforms'); ?>: <?php echo $submission->user_ip; ?><br><br>
 <?php
+echo "\t\t\t\t\t\t\t\t\t".__('Submission ID', 'spark-gf-failed-submissions').': '.$id."<br><br>\n";
+echo "\t\t\t\t\t\t\t\t\t".__('Submitted on', 'gravityforms').': '.get_date_from_gmt($submission->date_created_gmt, get_option('date_format').' '.get_option('time_format'))."<br><br>\n";
+echo "\t\t\t\t\t\t\t\t\t".__('User IP', 'gravityforms').': '.$submission->user_ip."<br><br>\n";
 						if (!empty($submission->submitted_by)) {
 							$user = new WP_User($submission->submitted_by);
 							$user_details = '<a href="'.get_edit_user_link($user->ID).'" target="_blank">'.$user->display_name.' ('.$user->user_email.')</a>';
@@ -642,15 +648,15 @@ if (class_exists('GFForms')) {
 							$user_details = $submission->email;
 						}
 						if (!empty($user_details)) {
-?>
-									<?php echo __('User', 'gravityforms'); ?>: <?php echo $user_details; ?><br><br>
-<?php
+							echo "\t\t\t\t\t\t\t\t\t".__('User', 'gravityforms').': '.$user_details."<br><br>\n";
 						}
 ?>
 								</div>
 								<div id="major-publishing-actions">
 									<div id="delete-action">
-										<a class="submitdelete deletion" href="<?php echo $this->generate_submission_delete_link($submission->id, $nonce); ?>"><?php echo __('Delete Permanently', 'spark-gf-failed-submissions'); ?></a>
+<?php
+echo "\t\t\t\t\t\t\t\t\t\t<a class=\"submitdelete deletion\" href=\"".$this->generate_submission_delete_link($submission->id, $nonce)."\">".__('Delete Permanently', 'spark-gf-failed-submissions')."</a>\n";
+?>
 									</div>
 									<div class="clear"></div>
 								</div>
@@ -782,7 +788,7 @@ if (class_exists('GFForms')) {
 
 						$html_current_page = sprintf("%s<input class='current-page' id='current-page-selector' type='text' name='paged' value='%s' size='%d' aria-describedby='table-paging' /><span class='tablenav-paging-text'>", '<label for="current-page-selector" class="screen-reader-text">'.__('Current Page').'</label>', $current, strlen($total_pages));
 						$html_total_pages = sprintf("<span class='total-pages'>%s</span>", number_format_i18n($total_pages));
-						$page_links[] = $total_pages_before . sprintf(_x('%1$s of %2$s', 'paging'), $html_current_page, $html_total_pages).$total_pages_after;
+						$page_links[] = $total_pages_before.sprintf(_x('%1$s of %2$s', 'paging'), $html_current_page, $html_total_pages).$total_pages_after;
 
 						if ($disable_next) {
 							$page_links[] = '<span class="tablenav-pages-navspan button disabled" aria-hidden="true">&rsaquo;</span>';
@@ -826,7 +832,7 @@ if (class_exists('GFForms')) {
 								echo '					<input id="cb-select-'.$failed_submission->id.'" type="checkbox" name="sid[]" value="'.$failed_submission->id.'">';
 								echo '				</th>'."\n";
 								echo '				<td class="has-row-actions">';
-								echo '					<a href="'.$this->generate_submission_detail_link($failed_submission->id).'">' . $failed_submission->id.'</a>';
+								echo '					<a href="'.$this->generate_submission_detail_link($failed_submission->id).'">'.$failed_submission->id.'</a>';
 								echo '					<div class="row-actions">';
 								echo '						<span class="view">';
 								echo '	                        <a href="'.$this->generate_submission_detail_link($failed_submission->id).'">'.__('View').'</a>';
@@ -854,7 +860,9 @@ if (class_exists('GFForms')) {
 		jQuery(document).ready(function() {
 			jQuery('#current-page-selector').keyup(function(event) {
 				if (event.keyCode == 13) {
-					var url = <?php echo json_encode(esc_url_raw(remove_query_arg('paged'))); ?>;
+<?php
+echo "\t\t\t\t\tvar url = ".json_encode(esc_url_raw(remove_query_arg('paged'))).";\n";
+?>
 					var page = parseInt(this.value);
 					document.location = url + '&paged=' + page;
 					event.preventDefault();
